@@ -36,67 +36,128 @@ if (isset($_GET['comprar'])) {
 <head>
 <meta charset="UTF-8">
 <title>SIS STORE</title>
-<link rel="icon" href= SIS.STORE(3).png>
+<link rel="icon" href="SIS.STORE(3).png">
 <style>
+
     body{
-        font-family: Arial; background:#f5e6ff; text-align:center;
-     }
-    h2{ color:#a64dff; }
+    font-family: Arial;
+    background:#f5e6ff;
+    text-align:center;
+}
 
-    img {
-        max-width: 100%;
-        display: block;
-        margin: auto;
-        width: 15%;
+img {
+    max-width: 100%;
+    display: block;
+    margin: auto;
+    width: 15%;
+}
+
+.container-produtos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.produto{
+    background:white;
+    margin:15px;
+    padding:15px;
+    border-radius:15px;
+    width:250px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.produto img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+button {
+    color:black;
+    border:none;
+    padding:15px 48px;
+    border-radius:30px;
+    cursor:pointer;
+    background: linear-gradient(90deg, #ff4fa3 , #d896ff);
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    font-weight:bold;
+}
+
+button:hover {
+    transform: scale(1.05);
+    opacity:0.9;
+}
+
+a{
+    display:block;
+    margin-top:10px;
+}
+h2{
+    color:#a64dff;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+h3{
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.logo {
+    width: 22%;
+    max-width: 220px;
+}
+
+@media (max-width: 600px) {
+
+    .container-produtos {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
     }
 
-    .produto{
-        background:white;
-        margin:15px auto;
-        padding:15px;
-        border-radius:15px;
-        width:250px;
-        box-shadow:0 0 10px rgba(0,0,0,0.1);
-        display: inline-block;
-        vertical-align: top;
+    .produto {
+        width: 90%;
+        max-width: 320px;
+        margin: 0;
     }
-   
-    .produto img {
-        width: 100%;
-        height: 200px;
-        object-fit: cover;
-        border-radius: 10px;
-        margin-bottom: 10px;
+
+    .logo {
+        width: 70%;
+        max-width: 280px;
     }
+
+    h2 {
+        font-size: 34px;
+    }
+
+    h3 {
+        font-size: 26px;
+    }
+
     button {
-   
-     
-     color:black;
-     border:none;
-     padding:15px 48px;
-     border-radius:30px;
-     cursor:pointer;
-     background: linear-gradient(90deg, #ff4fa3 , #d896ff);
-     transition: 0.3s;
-     box-shadow: 0 4px 10px rgba (0,0,0,0.15);
-     font-weight:bold;
+        width: 100%;
+        padding: 15px;
+        font-size: 16px;
     }
- 
+}
 
-     button:hover {
-        transform: scale(1.05);
-     opacity:0.9; }
 
- 
-    a{ display:block; margin-top:10px; }
 </style>
 </head>
 <body>
  
 <h2>💜 Olá, <?php echo $_SESSION['usuario']; ?></h2>
 <h3>🛍️ Nossos produtos 🛍️</h3>
-<img src="LOGOSIS2.png" alt="SIS STORE">
+<img src="LOGOSIS2.png" class="logo" alt="SIS STORE">
  
+<div class="container-produtos">
 <?php foreach($produtos as $p){ ?>
 <div class="produto">
     <img src="<?php echo $p['imagem']; ?>" alt="<?php echo $p['nome']; ?>">
@@ -108,6 +169,7 @@ if (isset($_GET['comprar'])) {
     </a>
 </div>
 <?php } ?>
+</div>
  
 <div style="margin-top: 30px;">
     <a href="carrinho.php" style="color: #a64dff; text-decoration: none; font-weight: bold;">Ver Carrinho 🛒</a>
